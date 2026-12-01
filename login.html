@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk & Daftar - Kopi Kita</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>☕ Kopi Kita</h1>
+        <p>Sistem Pemesanan &amp; Penjualan Kopi</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="tab-btn active">
+          Masuk
+        </button>
+        <button type="button" id="tabRegister" class="tab-btn">
+          Daftar Pelanggan
+        </button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            required
+            placeholder="nama@email.com"
+          />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Kata Sandi</label>
+          <input
+            type="password"
+            id="loginPassword"
+            required
+            placeholder="••••••••"
+          />
+        </div>
+        <button
+          type="submit"
+          id="btnLoginSubmit"
+          class="btn btn-primary full-width"
+        >
+          Masuk
+        </button>
+      </form>
+
+      <!-- Form Register Pelanggan -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="regNama">Nama Lengkap</label>
+          <input
+            type="text"
+            id="regNama"
+            required
+            placeholder="Contoh: Naufal Fauzan"
+          />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input
+            type="email"
+            id="regEmail"
+            required
+            placeholder="nama@email.com"
+          />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Kata Sandi (min. 6 karakter)</label>
+          <input
+            type="password"
+            id="regPassword"
+            minlength="6"
+            required
+            placeholder="••••••••"
+          />
+        </div>
+        <button
+          type="submit"
+          id="btnRegSubmit"
+          class="btn btn-primary full-width"
+        >
+          Buat Akun Pelanggan
+        </button>
+      </form>
+
+      <div id="authMessage" class="alert hidden"></div>
+
+      <div class="auth-footer">
+        <a href="index.html">← Kembali ke Halaman Pelanggan</a>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      const tabLogin = document.getElementById("tabLogin");
+      const tabRegister = document.getElementById("tabRegister");
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+      const authMessage = document.getElementById("authMessage");
+
+      function showMessage(msg, isError = false) {
+        authMessage.textContent = msg;
+        authMessage.className = `alert ${isError ? "alert-error" : "alert-success"}`;
+        authMessage.classList.remove("hidden");
+      }
+
+      function redirectByRole(role) {
+        if (role === "admin") {
+          window.location.href = "pages/dashboard-admin.html";
+        } else if (role === "barista" || role === "kasir") {
+          window.location.href = "pages/operasional-barista.html";
+        } else {
+          window.location.href = "index.html";
+        }
+      }
+
+      tabLogin.addEventListener("click", () => {
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+        authMessage.classList.add("hidden");
+      });
+
+      tabRegister.addEventListener("click", () => {
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        registerForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+        authMessage.classList.add("hidden");
+      });
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("btnLoginSubmit");
+        btn.disabled = true;
+        btn.textContent = "Memproses...";
+        authMessage.classList.add("hidden");
+
+        try {
+          const email = document.getElementById("loginEmail").value.trim();
+          const password = document.getElementById("loginPassword").value;
+          const { profile } = await loginWithEmail(email, password);
+          showMessage("Login berhasil! Mengalihkan halaman...", false);
+          setTimeout(() => redirectByRole(profile?.role), 500);
+        } catch (err) {
+          showMessage("Gagal masuk: " + err.message, true);
+          btn.disabled = false;
+          btn.textContent = "Masuk";
+        }
+      });
+
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("btnRegSubmit");
+        btn.disabled = true;
+        btn.textContent = "Mendaftarkan...";
+        authMessage.classList.add("hidden");
+
+        try {
+          const nama = document.getElementById("regNama").value.trim();
+          const email = document.getElementById("regEmail").value.trim();
+          const password = document.getElementById("regPassword").value;
+          await registerPelanggan(nama, email, password);
+          showMessage(
+            "Akun berhasil dibuat! Silakan masuk menggunakan email dan kata sandi Anda.",
+            false,
+          );
+          tabLogin.click();
+          document.getElementById("loginEmail").value = email;
+        } catch (err) {
+          showMessage("Gagal mendaftar: " + err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Buat Akun Pelanggan";
+        }
+      });
+    </script>
+  </body>
+</html>

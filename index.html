@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kopi Kita - Pemesanan &amp; Penjualan Kopi</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="index.html" class="brand">☕ Kopi Kita</a>
+        <nav class="nav-links">
+          <a href="#katalog">Menu</a>
+          <a href="#cek-pesanan">Cek Pesanan</a>
+          <a href="#riwayat-section" id="navRiwayat" class="hidden"
+            >Riwayat Saya</a
+          >
+          <a
+            href="pages/operasional-barista.html"
+            id="navBarista"
+            class="hidden"
+            >Barista/Kasir</a
+          >
+          <a href="pages/dashboard-admin.html" id="navAdmin" class="hidden"
+            >Dashboard Admin</a
+          >
+          <span id="userBadge" class="user-badge hidden"></span>
+          <a href="login.html" id="btnLoginNav" class="btn btn-sm btn-outline"
+            >Masuk</a
+          >
+          <button
+            type="button"
+            id="btnLogoutNav"
+            class="btn btn-sm btn-danger hidden"
+          >
+            Keluar
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero / Info Kedai -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Buka Setiap Hari • 08.00 – 22.00 WIB</span>
+          <h1>Seduhan Kopi Segar, Pesan Langsung Tanpa Antre</h1>
+          <p>
+            Pilih menu kopi, non-kopi, dan camilan favoritmu, atur varian sesuai
+            selera, lalu pantau status pesananmu secara <em>real-time</em>.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn btn-primary"
+              >Lihat Menu &amp; Pesan</a
+            >
+            <a href="#cek-pesanan" class="btn btn-secondary"
+              >Cek Status Pesanan</a
+            >
+          </div>
+        </div>
+        <div class="info-box">
+          <h3>Informasi Kedai Kopi Kita</h3>
+          <ul>
+            <li><strong>Layanan:</strong> Dine-in &amp; Take Away</li>
+            <li><strong>Pembayaran:</strong> Konfirmasi / Bayar di Kasir</li>
+            <li>
+              <strong>Status Pesanan:</strong> Pending → Diproses → Selesai
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Menu & Keranjang -->
+    <main id="katalog" class="container main-layout">
+      <section class="menu-section">
+        <div class="section-header">
+          <h2>Katalog Menu</h2>
+          <div id="categoryFilters" class="filter-group">
+            <button type="button" class="filter-btn active" data-category="all">
+              Semua
+            </button>
+          </div>
+        </div>
+        <div id="menuGrid" class="menu-grid">
+          <p class="loading-text">Memuat katalog menu...</p>
+        </div>
+      </section>
+
+      <!-- Keranjang & Checkout -->
+      <aside class="cart-panel">
+        <h3>🛒 Keranjang Pesanan</h3>
+        <div id="cartItems" class="cart-items">
+          <p class="empty-cart">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total Pembayaran</span>
+          <strong id="cartTotal">Rp 0</strong>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-group">
+            <label for="namaPelanggan">Nama Pemesan *</label>
+            <input
+              type="text"
+              id="namaPelanggan"
+              required
+              placeholder="Nama Anda"
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tipePesanan">Tipe Pesanan</label>
+              <select id="tipePesanan">
+                <option value="Dine-in">Dine-in</option>
+                <option value="Take Away">Take Away</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nomorMeja">No. Meja (Opsional)</label>
+              <input type="text" id="nomorMeja" placeholder="Misal: M-04" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="catatanPesanan">Catatan Tambahan</label>
+            <input
+              type="text"
+              id="catatanPesanan"
+              placeholder="Contoh: Kurangi es, taruh di meja"
+            />
+          </div>
+          <button
+            type="submit"
+            id="btnCheckout"
+            class="btn btn-primary full-width"
+            disabled
+          >
+            Buat Pesanan
+          </button>
+        </form>
+
+        <div id="orderSuccessBox" class="order-ticket hidden"></div>
+      </aside>
+    </main>
+
+    <!-- Cek Status Pesanan Real-Time -->
+    <section id="cek-pesanan" class="container section-box">
+      <h2>🔍 Cek Status Pesanan</h2>
+      <p>
+        Masukkan nomor pesanan (contoh: <code>KPI-20261201-0001</code>) untuk
+        memantau progres penyajian secara langsung.
+      </p>
+      <form id="cekPesananForm" class="search-inline">
+        <input
+          type="text"
+          id="inputNomorPesanan"
+          required
+          placeholder="Masukkan Nomor Pesanan..."
+        />
+        <button type="submit" class="btn btn-primary">Cek Status</button>
+      </form>
+      <div id="statusPesananResult" class="status-result"></div>
+    </section>
+
+    <!-- Riwayat Pesanan Pelanggan (Jika Login) -->
+    <section id="riwayat-section" class="container section-box hidden">
+      <h2>📋 Riwayat Pesanan Saya</h2>
+      <div id="riwayatList" class="riwayat-list"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2026 Kopi Kita • Aplikasi Pemesanan &amp; Penjualan Kopi
+          Berbasis Web
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pelanggan.js"></script>
+  </body>
+</html>

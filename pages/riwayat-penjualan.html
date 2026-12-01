@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat Penjualan - Kopi Kita</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body class="subpage-body">
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="../index.html" class="brand">☕ Kopi Kita</a>
+        <div class="nav-links">
+          <span id="adminInfo" class="user-badge"></span>
+          <a href="../index.html" class="btn btn-sm btn-outline"
+            >Halaman Pelanggan</a
+          >
+          <button type="button" id="btnLogout" class="btn btn-sm btn-danger">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1>Riwayat &amp; Laporan Penjualan</h1>
+          <p>
+            Rekapitulasi transaksi pesanan Kopi Kita beserta ekspor laporan ke
+            PDF.
+          </p>
+        </div>
+        <button type="button" id="btnPrintPdf" class="btn btn-primary no-print">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+
+      <div class="sub-nav">
+        <a href="dashboard-admin.html">Dashboard &amp; Menu</a>
+        <a href="operasional-barista.html">Operasional Pesanan</a>
+        <a href="riwayat-penjualan.html" class="active">Riwayat Penjualan</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Jumlah Transaksi (Terfilter)</div>
+          <div id="reportOrderCount" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Pendapatan (Terfilter)</div>
+          <div id="reportOmzet" class="stat-value">Rp 0</div>
+        </div>
+      </div>
+
+      <section class="section-box">
+        <div class="filter-bar no-print">
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="filterDate">Tanggal Transaksi</label>
+            <input type="date" id="filterDate" />
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="filterStatus">Status Pesanan</label>
+            <select id="filterStatus">
+              <option value="all">Semua Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+          <button type="button" id="btnResetFilter" class="btn btn-secondary">
+            Reset Filter
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Pesanan</th>
+                <th>Waktu</th>
+                <th>Pelanggan</th>
+                <th>Rincian Item</th>
+                <th>Status</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

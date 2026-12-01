@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operasional Barista &amp; Kasir - Kopi Kita</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body class="subpage-body">
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="../index.html" class="brand">☕ Kopi Kita</a>
+        <div class="nav-links">
+          <span id="staffInfo" class="user-badge"></span>
+          <a href="../index.html" class="btn btn-sm btn-outline"
+            >Halaman Pelanggan</a
+          >
+          <button type="button" id="btnLogout" class="btn btn-sm btn-danger">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1>Antrean &amp; Status Pesanan</h1>
+          <p>
+            Pantau pesanan masuk secara real-time dan perbarui progres penyajian
+            kopi.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-nav">
+        <a href="operasional-barista.html" class="active"
+          >Operasional Pesanan</a
+        >
+        <a href="dashboard-admin.html" id="linkAdminNav" class="hidden"
+          >Dashboard &amp; Menu</a
+        >
+        <a href="riwayat-penjualan.html" id="linkLaporanNav" class="hidden"
+          >Riwayat Penjualan</a
+        >
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Menunggu (Pending)</div>
+          <div id="countPending" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sedang Dibuat (Diproses)</div>
+          <div id="countDiproses" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Selesai Disajikan</div>
+          <div id="countSelesai" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <h2>Daftar Antrean Pesanan</h2>
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" data-status="all">
+              Semua
+            </button>
+            <button type="button" class="filter-btn" data-status="Pending">
+              Pending
+            </button>
+            <button type="button" class="filter-btn" data-status="Diproses">
+              Diproses
+            </button>
+            <button type="button" class="filter-btn" data-status="Selesai">
+              Selesai
+            </button>
+          </div>
+        </div>
+        <div id="ordersContainer" class="orders-grid"></div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/barista.js"></script>
+  </body>
+</html>

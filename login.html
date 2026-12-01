@@ -2,115 +2,633 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Masuk & Daftar - Kopi Kita</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Kopi Kita — Masuk &amp; Daftar</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #4a2c18;
+        --secondary-color: #7a4928;
+        --accent-warm: #e09f3e;
+        --ink: #1f140d;
+        --surface: #fffdf9;
+        --input-bg: #f3ece2;
+        --muted: #786455;
+        --border-soft: #e2d5c5;
+      }
+
+      *,
+      *::before,
+      *::after {
+        font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      *::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+
+      html,
+      body {
+        min-height: 100vh;
+        background-color: #dfd5c8;
+        color: var(--ink);
+        display: flex;
+        justify-content: center;
+      }
+
+      .app-shell {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        min-height: 100vh;
+        background-color: #f7f3ed;
+        overflow-x: hidden;
+        overflow-y: auto;
+        box-shadow: 0 18px 45px rgba(43, 23, 12, 0.2);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .app-shell::before {
+        content: "";
+        position: absolute;
+        top: -10vh;
+        left: -20%;
+        width: 140%;
+        height: 44vh;
+        background: linear-gradient(
+          145deg,
+          #2b170c 0%,
+          #4a2c18 58%,
+          #7a4928 100%
+        );
+        border-bottom-left-radius: 46% 24%;
+        border-bottom-right-radius: 46% 24%;
+        box-shadow: 0 10px 28px rgba(43, 23, 12, 0.25);
+        transition: transform 0.65s ease-in-out;
+        z-index: 1;
+      }
+
+      .app-shell.sign-up::before {
+        transform: translateY(-3vh) scaleX(1.04);
+      }
+
+      .hero-area {
+        position: relative;
+        z-index: 2;
+        padding: 1.75rem 1.25rem 0.85rem;
+        text-align: center;
+        color: var(--surface);
+      }
+
+      .app-badge {
+        width: 2.85rem;
+        height: 2.85rem;
+        margin: 0 auto 0.55rem;
+        border-radius: 0.95rem;
+        background: rgba(255, 253, 249, 0.16);
+        border: 1px solid rgba(255, 253, 249, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .app-badge svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: var(--accent-warm);
+      }
+
+      .hero-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-subtitle {
+        font-size: 0.76rem;
+        line-height: 1.45;
+        color: #f8ebd9;
+        margin-top: 0.35rem;
+        max-width: 19rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cards-viewport {
+        position: relative;
+        z-index: 3;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0.25rem 0.95rem 1.5rem;
+      }
+
+      .form-card {
+        padding: 1.25rem 1.15rem;
+        background-color: var(--surface);
+        border: 1px solid var(--border-soft);
+        border-radius: 1.35rem;
+        width: 100%;
+        box-shadow: 0 12px 28px rgba(31, 20, 13, 0.12);
+        transition:
+          opacity 0.35s ease,
+          transform 0.4s ease;
+      }
+
+      .form-card.hidden-card {
+        display: none;
+      }
+
+      .form-title {
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 0.15rem;
+      }
+
+      .form-subtitle {
+        font-size: 0.74rem;
+        color: var(--muted);
+        text-align: center;
+        margin-bottom: 0.75rem;
+      }
+
+      .input-group {
+        position: relative;
+        width: 100%;
+        margin: 0.52rem 0;
+      }
+
+      .prefix-icon {
+        position: absolute;
+        top: 50%;
+        left: 0.85rem;
+        transform: translateY(-50%);
+        width: 1.05rem;
+        height: 1.05rem;
+        color: var(--muted);
+        pointer-events: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .prefix-icon svg,
+      .toggle-eye-btn svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 0.68rem 2.5rem 0.68rem 2.45rem;
+        font-size: 0.82rem;
+        color: var(--ink);
+        background-color: var(--input-bg);
+        border-radius: 0.7rem;
+        border: 1.5px solid transparent;
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .input-group input.no-eye {
+        padding-right: 0.9rem;
+      }
+
+      .input-group input:focus {
+        background-color: #ffffff;
+        border-color: var(--primary-color);
+      }
+
+      .toggle-eye-btn {
+        position: absolute;
+        top: 50%;
+        right: 0.45rem;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        width: 1.95rem;
+        height: 1.95rem;
+        padding: 0.25rem;
+        border-radius: 0.45rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .toggle-eye-btn:hover {
+        background-color: rgba(74, 44, 24, 0.1);
+        color: var(--primary-color);
+      }
+
+      .submit-btn {
+        cursor: pointer;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        margin-top: 0.45rem;
+        border-radius: 0.75rem;
+        border: none;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: var(--surface);
+        font-size: 0.86rem;
+        font-weight: 800;
+        box-shadow: 0 8px 18px rgba(74, 44, 24, 0.24);
+        transition: transform 0.15s ease;
+      }
+
+      .submit-btn:active {
+        transform: scale(0.98);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .switch-text {
+        margin-top: 0.8rem;
+        font-size: 0.76rem;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .pointer {
+        cursor: pointer;
+        color: #b8791e;
+        font-weight: 800;
+      }
+
+      .switch-sep {
+        margin: 0 0.35rem;
+        color: var(--border-soft);
+      }
+
+      .back-link-primary {
+        color: var(--primary-color);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .back-link-primary:hover {
+        text-decoration: underline;
+      }
+
+      .auth-alert {
+        display: none;
+        padding: 0.58rem 0.75rem;
+        border-radius: 0.65rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.65rem;
+        line-height: 1.4;
+      }
+
+      .auth-alert.show {
+        display: block;
+      }
+
+      .auth-alert.error {
+        background-color: #fee4e2;
+        color: #b42318;
+        border: 1px solid #fecdca;
+      }
+
+      .auth-alert.success {
+        background-color: #e3f4ec;
+        color: #155d3b;
+        border: 1px solid #b5e3cd;
+      }
+    </style>
   </head>
-  <body class="auth-page">
-    <div class="auth-card">
-      <div class="auth-header">
-        <h1>☕ Kopi Kita</h1>
-        <p>Sistem Pemesanan &amp; Penjualan Kopi</p>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol
+        id="icon-coffee"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+        <line x1="6" y1="2" x2="6" y2="4" />
+        <line x1="10" y1="2" x2="10" y2="4" />
+        <line x1="14" y1="2" x2="14" y2="4" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"
+        />
+      </symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+        />
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
+        />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
+        />
+      </symbol>
+      <symbol
+        id="icon-eye"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol
+        id="icon-eye-off"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+        />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </symbol>
+    </svg>
+
+    <div id="app-shell" class="app-shell sign-in">
+      <div class="hero-area">
+        <div class="app-badge">
+          <svg><use href="#icon-coffee" /></svg>
+        </div>
+        <h1 id="hero-title" class="hero-title">Kopi Kita</h1>
+        <p id="hero-subtitle" class="hero-subtitle">
+          Pemesanan kopi, nomor antrean otomatis, &amp; pemantauan status
+          pesanan secara real-time.
+        </p>
       </div>
 
-      <div class="auth-tabs">
-        <button type="button" id="tabLogin" class="tab-btn active">
-          Masuk
-        </button>
-        <button type="button" id="tabRegister" class="tab-btn">
-          Daftar Pelanggan
-        </button>
-      </div>
+      <div class="cards-viewport">
+        <!-- FORM LOGIN -->
+        <form id="login-form" class="form-card" novalidate>
+          <h2 class="form-title">Masuk Kopi Kita</h2>
+          <p class="form-subtitle">
+            Silakan masuk untuk memesan atau kelola operasional kedai
+          </p>
 
-      <!-- Form Login -->
-      <form id="loginForm" class="auth-form">
-        <div class="form-group">
-          <label for="loginEmail">Email</label>
-          <input
-            type="email"
-            id="loginEmail"
-            required
-            placeholder="nama@email.com"
-          />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Kata Sandi</label>
-          <input
-            type="password"
-            id="loginPassword"
-            required
-            placeholder="••••••••"
-          />
-        </div>
-        <button
-          type="submit"
-          id="btnLoginSubmit"
-          class="btn btn-primary full-width"
-        >
-          Masuk
-        </button>
-      </form>
+          <div id="login-alert" class="auth-alert" role="alert"></div>
 
-      <!-- Form Register Pelanggan -->
-      <form id="registerForm" class="auth-form hidden">
-        <div class="form-group">
-          <label for="regNama">Nama Lengkap</label>
-          <input
-            type="text"
-            id="regNama"
-            required
-            placeholder="Contoh: Naufal Fauzan"
-          />
-        </div>
-        <div class="form-group">
-          <label for="regEmail">Email</label>
-          <input
-            type="email"
-            id="regEmail"
-            required
-            placeholder="nama@email.com"
-          />
-        </div>
-        <div class="form-group">
-          <label for="regPassword">Kata Sandi (min. 6 karakter)</label>
-          <input
-            type="password"
-            id="regPassword"
-            minlength="6"
-            required
-            placeholder="••••••••"
-          />
-        </div>
-        <button
-          type="submit"
-          id="btnRegSubmit"
-          class="btn btn-primary full-width"
-        >
-          Buat Akun Pelanggan
-        </button>
-      </form>
+          <div class="input-group">
+            <span class="prefix-icon"
+              ><svg><use href="#icon-mail" /></svg
+            ></span>
+            <input
+              type="email"
+              id="login-email"
+              class="no-eye"
+              placeholder="Email"
+              required
+            />
+          </div>
 
-      <div id="authMessage" class="alert hidden"></div>
+          <div class="input-group">
+            <span class="prefix-icon"
+              ><svg><use href="#icon-lock" /></svg
+            ></span>
+            <input
+              type="password"
+              id="login-password"
+              placeholder="Kata Sandi"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-eye-btn"
+              data-target="login-password"
+              aria-label="Lihat atau sembunyikan kata sandi"
+            >
+              <svg><use href="#icon-eye" /></svg>
+            </button>
+          </div>
 
-      <div class="auth-footer">
-        <a href="index.html">← Kembali ke Halaman Pelanggan</a>
+          <button type="submit" id="login-submit-btn" class="submit-btn">
+            Masuk
+          </button>
+
+          <p class="switch-text">
+            Belum punya akun?
+            <span class="pointer toggle-auth-btn">Daftar di sini</span>
+            <span class="switch-sep">|</span>
+            <a href="index.html" class="back-link-primary">Kembali</a>
+          </p>
+        </form>
+
+        <!-- FORM REGISTRASI PELANGGAN -->
+        <form id="register-form" class="form-card hidden-card" novalidate>
+          <h2 class="form-title">Registrasi Pelanggan</h2>
+          <p class="form-subtitle">
+            Buat akun untuk memesan menu &amp; melacak antrean kopi
+          </p>
+
+          <div id="reg-alert" class="auth-alert" role="alert"></div>
+
+          <div class="input-group">
+            <span class="prefix-icon"
+              ><svg><use href="#icon-user" /></svg
+            ></span>
+            <input
+              type="text"
+              id="reg-nama"
+              class="no-eye"
+              placeholder="Nama Lengkap"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <span class="prefix-icon"
+              ><svg><use href="#icon-phone" /></svg
+            ></span>
+            <input
+              type="tel"
+              id="reg-hp"
+              class="no-eye"
+              placeholder="Nomor HP / WhatsApp"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <span class="prefix-icon"
+              ><svg><use href="#icon-mail" /></svg
+            ></span>
+            <input
+              type="email"
+              id="reg-email"
+              class="no-eye"
+              placeholder="Email Aktif"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <span class="prefix-icon"
+              ><svg><use href="#icon-lock" /></svg
+            ></span>
+            <input
+              type="password"
+              id="reg-password"
+              placeholder="Kata Sandi (min. 6 kar.)"
+              minlength="6"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-eye-btn"
+              data-target="reg-password"
+              aria-label="Lihat atau sembunyikan kata sandi"
+            >
+              <svg><use href="#icon-eye" /></svg>
+            </button>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="submit-btn">
+            Daftar Akun Pelanggan
+          </button>
+
+          <p class="switch-text">
+            Sudah punya akun?
+            <span class="pointer toggle-auth-btn">Masuk di sini</span>
+            <span class="switch-sep">|</span>
+            <a href="index.html" class="back-link-primary">Kembali</a>
+          </p>
+        </form>
       </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
     <script>
-      const tabLogin = document.getElementById("tabLogin");
-      const tabRegister = document.getElementById("tabRegister");
-      const loginForm = document.getElementById("loginForm");
-      const registerForm = document.getElementById("registerForm");
-      const authMessage = document.getElementById("authMessage");
+      const SUPABASE_URL = "https://swloqmiqayikmawqlvzk.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_ggc2kLoj7VX1ODzJHl12UA_eO805hU9";
+      const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY,
+        {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+          },
+        },
+      );
 
-      function showMessage(msg, isError = false) {
-        authMessage.textContent = msg;
-        authMessage.className = `alert ${isError ? "alert-error" : "alert-success"}`;
-        authMessage.classList.remove("hidden");
+      const appShell = document.getElementById("app-shell");
+      const heroTitle = document.getElementById("hero-title");
+      const heroSubtitle = document.getElementById("hero-subtitle");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const loginAlert = document.getElementById("login-alert");
+      const regAlert = document.getElementById("reg-alert");
+      const loginBtn = document.getElementById("login-submit-btn");
+      const registerBtn = document.getElementById("register-submit-btn");
+
+      function showAlert(el, msg, type = "error") {
+        el.textContent = msg;
+        el.className = `auth-alert show ${type}`;
+      }
+
+      function toggleMode() {
+        loginAlert.className = "auth-alert";
+        regAlert.className = "auth-alert";
+
+        const isSignInVisible = !loginForm.classList.contains("hidden-card");
+        if (isSignInVisible) {
+          loginForm.classList.add("hidden-card");
+          registerForm.classList.remove("hidden-card");
+          appShell.classList.remove("sign-in");
+          appShell.classList.add("sign-up");
+          heroTitle.textContent = "Gabung Kopi Kita";
+          heroSubtitle.textContent =
+            "Daftarkan akun pelanggan untuk pesan menu favorit dan pantau status antrean secara langsung.";
+        } else {
+          registerForm.classList.add("hidden-card");
+          loginForm.classList.remove("hidden-card");
+          appShell.classList.remove("sign-up");
+          appShell.classList.add("sign-in");
+          heroTitle.textContent = "Kopi Kita";
+          heroSubtitle.textContent =
+            "Pemesanan kopi, nomor antrean otomatis, & pemantauan status pesanan secara real-time.";
+        }
+      }
+
+      document.querySelectorAll(".toggle-auth-btn").forEach((btn) => {
+        btn.addEventListener("click", toggleMode);
+      });
+
+      document.querySelectorAll(".toggle-eye-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.target);
+          const useEl = btn.querySelector("use");
+          if (!input) return;
+
+          const isHidden = input.type === "password";
+          input.type = isHidden ? "text" : "password";
+          if (useEl) {
+            useEl.setAttribute(
+              "href",
+              isHidden ? "#icon-eye-off" : "#icon-eye",
+            );
+          }
+        });
+      });
+
+      async function getRoleByUserId(userId) {
+        const { data, error } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", userId)
+          .single();
+        if (error) return "pelanggan";
+        return data?.role || "pelanggan";
       }
 
       function redirectByRole(role) {
@@ -123,65 +641,102 @@
         }
       }
 
-      tabLogin.addEventListener("click", () => {
-        tabLogin.classList.add("active");
-        tabRegister.classList.remove("active");
-        loginForm.classList.remove("hidden");
-        registerForm.classList.add("hidden");
-        authMessage.classList.add("hidden");
-      });
-
-      tabRegister.addEventListener("click", () => {
-        tabRegister.classList.add("active");
-        tabLogin.classList.remove("active");
-        registerForm.classList.remove("hidden");
-        loginForm.classList.add("hidden");
-        authMessage.classList.add("hidden");
-      });
+      (async () => {
+        const { data } = await supabaseClient.auth.getSession();
+        if (data?.session?.user) {
+          const role = await getRoleByUserId(data.session.user.id);
+          redirectByRole(role);
+        }
+      })();
 
       loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const btn = document.getElementById("btnLoginSubmit");
-        btn.disabled = true;
-        btn.textContent = "Memproses...";
-        authMessage.classList.add("hidden");
+        loginAlert.className = "auth-alert";
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        if (!email || !password) {
+          showAlert(loginAlert, "Email dan kata sandi wajib diisi.", "error");
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Memproses...";
 
         try {
-          const email = document.getElementById("loginEmail").value.trim();
-          const password = document.getElementById("loginPassword").value;
-          const { profile } = await loginWithEmail(email, password);
-          showMessage("Login berhasil! Mengalihkan halaman...", false);
-          setTimeout(() => redirectByRole(profile?.role), 500);
-        } catch (err) {
-          showMessage("Gagal masuk: " + err.message, true);
-          btn.disabled = false;
-          btn.textContent = "Masuk";
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password,
+          });
+
+          if (error) {
+            showAlert(loginAlert, "Login gagal: " + error.message, "error");
+            return;
+          }
+
+          const role = await getRoleByUserId(data.user.id);
+          redirectByRole(role);
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Masuk";
         }
       });
 
       registerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const btn = document.getElementById("btnRegSubmit");
-        btn.disabled = true;
-        btn.textContent = "Mendaftarkan...";
-        authMessage.classList.add("hidden");
+        regAlert.className = "auth-alert";
+
+        const nama_lengkap = document.getElementById("reg-nama").value.trim();
+        const no_hp = document.getElementById("reg-hp").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const password = document.getElementById("reg-password").value;
+
+        if (!nama_lengkap || !no_hp || !email || password.length < 6) {
+          showAlert(
+            regAlert,
+            "Lengkapi nama, nomor HP, email, dan kata sandi minimal 6 karakter.",
+            "error",
+          );
+          return;
+        }
+
+        registerBtn.disabled = true;
+        registerBtn.textContent = "Mendaftarkan...";
 
         try {
-          const nama = document.getElementById("regNama").value.trim();
-          const email = document.getElementById("regEmail").value.trim();
-          const password = document.getElementById("regPassword").value;
-          await registerPelanggan(nama, email, password);
-          showMessage(
-            "Akun berhasil dibuat! Silakan masuk menggunakan email dan kata sandi Anda.",
-            false,
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                nama_lengkap,
+                no_hp,
+                role: "pelanggan",
+              },
+            },
+          });
+
+          if (error) {
+            showAlert(regAlert, "Registrasi gagal: " + error.message, "error");
+            return;
+          }
+
+          if (data?.session) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          registerForm.reset();
+          toggleMode();
+          showAlert(
+            loginAlert,
+            "Akun pelanggan Kopi Kita berhasil dibuat. Silakan masuk.",
+            "success",
           );
-          tabLogin.click();
-          document.getElementById("loginEmail").value = email;
-        } catch (err) {
-          showMessage("Gagal mendaftar: " + err.message, true);
         } finally {
-          btn.disabled = false;
-          btn.textContent = "Buat Akun Pelanggan";
+          registerBtn.disabled = false;
+          registerBtn.textContent = "Daftar Akun Pelanggan";
         }
       });
     </script>

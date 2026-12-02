@@ -1,91 +1,711 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Operasional Barista &amp; Kasir - Kopi Kita</title>
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/pages.css" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#4a2c18" />
+    <title>Operasional Barista &amp; Kasir — Kopi Kita</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              roastDark: "#2b170c",
+              roastMain: "#4a2c18",
+              roastWarm: "#7a4928",
+              latteGold: "#e09f3e",
+              latteGoldDark: "#b8791e",
+              inkCoffee: "#1f140d",
+              oatBg: "#f7f3ed",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        -webkit-tap-highlight-color: transparent;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      html,
+      body {
+        overscroll-behavior-y: none;
+        background-color: #dfd5c8;
+      }
+      .safe-top {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 1.1rem);
+      }
+      .safe-bottom-area {
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+      }
+    </style>
   </head>
-  <body class="subpage-body">
-    <header class="navbar">
-      <div class="container nav-content">
-        <a href="../index.html" class="brand">☕ Kopi Kita</a>
-        <div class="nav-links">
-          <span id="staffInfo" class="user-badge"></span>
-          <a href="../index.html" class="btn btn-sm btn-outline"
-            >Halaman Pelanggan</a
+  <body
+    class="font-sans text-inkCoffee antialiased flex justify-center min-h-screen"
+  >
+    <!-- APP SHELL -->
+    <div
+      class="w-full max-w-[440px] bg-oatBg min-h-screen shadow-2xl relative flex flex-col border-x border-stone-300/70 safe-bottom-area overflow-x-hidden"
+    >
+      <main class="flex-1 space-y-4">
+        <!-- HEADER BARISTA / KASIR -->
+        <div class="relative">
+          <div
+            class="bg-gradient-to-br from-roastDark via-roastMain to-roastWarm safe-top pb-12 px-4 rounded-br-[2.5rem] text-white relative overflow-hidden shadow-md"
           >
-          <button type="button" id="btnLogout" class="btn btn-sm btn-danger">
-            Keluar
-          </button>
-        </div>
-      </div>
-    </header>
+            <div
+              class="absolute -bottom-10 -right-10 w-40 h-40 bg-latteGold/20 rounded-full blur-2xl pointer-events-none"
+            ></div>
 
-    <main class="container">
-      <div class="page-header">
-        <div>
-          <h1>Antrean &amp; Status Pesanan</h1>
-          <p>
-            Pantau pesanan masuk secara real-time dan perbarui progres penyajian
-            kopi.
-          </p>
-        </div>
-      </div>
+            <!-- Navigasi Atas -->
+            <div
+              class="flex items-center justify-between gap-2 mb-3.5 relative z-10"
+            >
+              <a href="../index.html" class="flex items-center gap-2 min-w-0">
+                <div
+                  class="w-9 h-9 rounded-xl bg-latteGold text-roastDark flex items-center justify-center shadow shrink-0"
+                >
+                  <i data-lucide="coffee" class="w-5 h-5 stroke-[2.5]"></i>
+                </div>
+                <div class="min-w-0">
+                  <span
+                    class="text-base font-extrabold tracking-tight block leading-none"
+                  >
+                    Kopi<span class="text-latteGold">Kita</span>
+                  </span>
+                  <span
+                    id="staffRoleLabel"
+                    class="text-[10px] text-amber-100/90 block truncate"
+                  >
+                    Memeriksa sesi staf...
+                  </span>
+                </div>
+              </a>
 
-      <div class="sub-nav">
-        <a href="operasional-barista.html" class="active"
-          >Operasional Pesanan</a
-        >
-        <a href="dashboard-admin.html" id="linkAdminNav" class="hidden"
-          >Dashboard &amp; Menu</a
-        >
-        <a href="riwayat-penjualan.html" id="linkLaporanNav" class="hidden"
-          >Riwayat Penjualan</a
-        >
-      </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a
+                  href="dashboard-admin.html"
+                  id="navAdminBtn"
+                  class="hidden px-2.5 py-1.5 rounded-xl bg-amber-100 text-roastDark text-[10px] font-extrabold shadow active:scale-95 transition"
+                >
+                  Admin
+                </a>
+                <a
+                  href="../index.html"
+                  class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold transition"
+                >
+                  Portal
+                </a>
+                <button
+                  type="button"
+                  id="btnLogout"
+                  class="px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-[10px] font-extrabold shadow active:scale-95 transition"
+                >
+                  Keluar
+                </button>
+              </div>
+            </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Menunggu (Pending)</div>
-          <div id="countPending" class="stat-value">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Sedang Dibuat (Diproses)</div>
-          <div id="countDiproses" class="stat-value">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Selesai Disajikan</div>
-          <div id="countSelesai" class="stat-value">0</div>
-        </div>
-      </div>
+            <div class="flex items-end justify-between gap-2 relative z-10">
+              <div>
+                <p
+                  class="text-[10px] font-bold uppercase tracking-widest text-latteGold"
+                >
+                  Station Barista &amp; Kasir
+                </p>
+                <h1 class="text-lg font-extrabold leading-snug">
+                  Antrean Pesanan Masuk
+                </h1>
+              </div>
 
-      <div class="section-box">
-        <div class="section-header">
-          <h2>Daftar Antrean Pesanan</h2>
-          <div class="filter-group">
-            <button type="button" class="filter-btn active" data-status="all">
-              Semua
-            </button>
-            <button type="button" class="filter-btn" data-status="Pending">
-              Pending
-            </button>
-            <button type="button" class="filter-btn" data-status="Diproses">
-              Diproses
-            </button>
-            <button type="button" class="filter-btn" data-status="Selesai">
-              Selesai
-            </button>
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/30 text-emerald-100 text-[10px] font-extrabold shrink-0"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"
+                ></span>
+                Live Sync
+              </span>
+            </div>
+          </div>
+
+          <!-- RINGKASAN STATUS ANTREAN -->
+          <div class="px-4 -mt-7 relative z-20">
+            <div
+              class="bg-white rounded-2xl p-2.5 shadow-md border border-stone-200/90 grid grid-cols-3 gap-2 text-center"
+            >
+              <div
+                class="p-2 rounded-xl bg-amber-50 border border-amber-200/70"
+              >
+                <p class="text-[10px] font-bold text-amber-800">Pending</p>
+                <p
+                  id="countPending"
+                  class="text-lg font-extrabold text-amber-900 leading-tight mt-0.5"
+                >
+                  0
+                </p>
+              </div>
+
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200/70">
+                <p class="text-[10px] font-bold text-sky-800">Diproses</p>
+                <p
+                  id="countDiproses"
+                  class="text-lg font-extrabold text-sky-900 leading-tight mt-0.5"
+                >
+                  0
+                </p>
+              </div>
+
+              <div
+                class="p-2 rounded-xl bg-emerald-50 border border-emerald-200/70"
+              >
+                <p class="text-[10px] font-bold text-emerald-800">Selesai</p>
+                <p
+                  id="countSelesai"
+                  class="text-lg font-extrabold text-emerald-900 leading-tight mt-0.5"
+                >
+                  0
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <div id="ordersContainer" class="orders-grid"></div>
-      </div>
-    </main>
+
+        <!-- NAVIGASI INTERNAL STAF (JIKA ADMIN) -->
+        <section id="adminSubNav" class="hidden px-4">
+          <div
+            class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-stone-200/90 shadow-sm text-center"
+          >
+            <a
+              href="operasional-barista.html"
+              class="py-1.5 px-2 rounded-xl bg-roastMain text-white text-[10px] font-extrabold"
+            >
+              Antrean Barista
+            </a>
+            <a
+              href="dashboard-admin.html"
+              class="py-1.5 px-2 rounded-xl bg-oatBg text-inkCoffee text-[10px] font-extrabold hover:bg-amber-100/70 transition"
+            >
+              Menu &amp; Stok
+            </a>
+            <a
+              href="riwayat-penjualan.html"
+              class="py-1.5 px-2 rounded-xl bg-oatBg text-inkCoffee text-[10px] font-extrabold hover:bg-amber-100/70 transition"
+            >
+              Laporan
+            </a>
+          </div>
+        </section>
+
+        <!-- FILTER STATUS & PENCARIAN PESANAN -->
+        <section class="px-4 space-y-2.5">
+          <div
+            class="bg-white p-3 rounded-2xl border border-stone-200/90 shadow-sm space-y-2.5"
+          >
+            <div class="flex gap-1.5">
+              <div class="relative flex-1">
+                <i
+                  data-lucide="search"
+                  class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"
+                ></i>
+                <input
+                  type="text"
+                  id="searchOrderInput"
+                  placeholder="Cari no. pesanan, nama, atau meja..."
+                  class="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-roastMain"
+                />
+              </div>
+              <button
+                type="button"
+                id="btnManualRefresh"
+                aria-label="Muat ulang"
+                class="px-2.5 py-1.5 rounded-xl bg-oatBg border border-stone-200 text-roastMain hover:bg-amber-100/70 transition active:scale-95"
+              >
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div
+              id="statusFilterTabs"
+              class="flex gap-1.5 overflow-x-auto pb-0.5"
+            >
+              <button
+                type="button"
+                data-status="all"
+                class="status-tab px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-roastMain text-white shrink-0"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                data-status="Pending"
+                class="status-tab px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-stone-100 text-slate-700 shrink-0"
+              >
+                Pending
+              </button>
+              <button
+                type="button"
+                data-status="Diproses"
+                class="status-tab px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-stone-100 text-slate-700 shrink-0"
+              >
+                Diproses
+              </button>
+              <button
+                type="button"
+                data-status="Selesai"
+                class="status-tab px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-stone-100 text-slate-700 shrink-0"
+              >
+                Selesai
+              </button>
+              <button
+                type="button"
+                data-status="Dibatalkan"
+                class="status-tab px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-stone-100 text-slate-700 shrink-0"
+              >
+                Dibatalkan
+              </button>
+            </div>
+          </div>
+
+          <div id="ordersListContainer" class="space-y-2.5">
+            <div
+              class="bg-white p-4 rounded-2xl border border-stone-200 text-center text-xs text-slate-500"
+            >
+              Memuat daftar pesanan...
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="px-4 pt-1">
+          <div
+            class="bg-white rounded-2xl p-3 border border-stone-200/90 text-center"
+          >
+            <p class="text-[10px] text-slate-500">
+              &copy; 2026 <strong class="text-inkCoffee">Kopi Kita</strong> •
+              Modul Operasional Barista &amp; Kasir
+            </p>
+          </div>
+        </footer>
+      </main>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/config.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/barista.js"></script>
+    <script>
+      const SUPABASE_URL = "https://swloqmiqayikmawqlvzk.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_ggc2kLoj7VX1ODzJHl12UA_eO805hU9";
+      const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY,
+        {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+          },
+        },
+      );
+
+      lucide.createIcons();
+
+      let allOrders = [];
+      let activeFilter = "all";
+      let searchKeyword = "";
+      let realtimeChannel = null;
+
+      function formatRupiah(angka) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          minimumFractionDigits: 0,
+        }).format(Number(angka || 0));
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function getStatusBadgeHtml(status) {
+        if (status === "Pending") {
+          return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">Pending</span>`;
+        }
+        if (status === "Diproses") {
+          return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">Diproses</span>`;
+        }
+        if (status === "Selesai") {
+          return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Selesai</span>`;
+        }
+        return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200">${escapeHtml(status)}</span>`;
+      }
+
+      // Memecah string varian ("Normal • Less Sugar • Extra Shot • Catatan: ...") menjadi chip rapi
+      function renderVariantChips(varianStr) {
+        if (!varianStr) return "";
+        const parts = String(varianStr)
+          .split("•")
+          .map((p) => p.trim())
+          .filter(Boolean);
+
+        return `
+          <div class="flex flex-wrap gap-1 mt-1">
+            ${parts
+              .map(
+                (part) =>
+                  `<span class="px-1.5 py-0.5 rounded bg-amber-100/80 text-roastDark text-[9px] font-bold">${escapeHtml(
+                    part,
+                  )}</span>`,
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      async function verifyStaffAccess() {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        const user = sessionData?.session?.user;
+
+        if (!user) {
+          window.location.href = "../login.html";
+          return false;
+        }
+
+        const { data: profile, error } = await supabaseClient
+          .from("profiles")
+          .select("nama_lengkap, role")
+          .eq("id", user.id)
+          .single();
+
+        const role = profile?.role || "pelanggan";
+        if (error || !["admin", "kasir", "barista"].includes(role)) {
+          alert(
+            "Akses ditolak. Halaman ini khusus Barista, Kasir, atau Admin.",
+          );
+          window.location.href = "../index.html";
+          return false;
+        }
+
+        const nama = profile?.nama_lengkap || user.email;
+        document.getElementById("staffRoleLabel").textContent =
+          `${nama} • ${role.toUpperCase()}`;
+
+        if (role === "admin") {
+          document.getElementById("navAdminBtn")?.classList.remove("hidden");
+          document.getElementById("adminSubNav")?.classList.remove("hidden");
+        }
+
+        return true;
+      }
+
+      async function fetchOrders() {
+        const { data, error } = await supabaseClient
+          .from("orders")
+          .select(
+            `
+            id,
+            nomor_pesanan,
+            nama_pelanggan,
+            tipe_pesanan,
+            nomor_meja,
+            catatan,
+            total_harga,
+            status_pesanan,
+            created_at,
+            order_items (
+              id,
+              nama_menu_snapshot,
+              jumlah,
+              varian,
+              subtotal
+            )
+          `,
+          )
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          document.getElementById("ordersListContainer").innerHTML = `
+            <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-2xl text-xs font-bold text-rose-700">
+              Gagal memuat pesanan: ${escapeHtml(error.message)}
+            </div>
+          `;
+          return;
+        }
+
+        allOrders = data || [];
+        updateCounters();
+        renderOrderCards();
+      }
+
+      function updateCounters() {
+        const pending = allOrders.filter(
+          (o) => o.status_pesanan === "Pending",
+        ).length;
+        const diproses = allOrders.filter(
+          (o) => o.status_pesanan === "Diproses",
+        ).length;
+        const selesai = allOrders.filter(
+          (o) => o.status_pesanan === "Selesai",
+        ).length;
+
+        document.getElementById("countPending").textContent = String(pending);
+        document.getElementById("countDiproses").textContent = String(diproses);
+        document.getElementById("countSelesai").textContent = String(selesai);
+      }
+
+      function renderOrderCards() {
+        const container = document.getElementById("ordersListContainer");
+        const q = searchKeyword.toLowerCase();
+
+        const filtered = allOrders.filter((o) => {
+          const matchStatus =
+            activeFilter === "all" || o.status_pesanan === activeFilter;
+          const matchQuery =
+            !q ||
+            (o.nomor_pesanan || "").toLowerCase().includes(q) ||
+            (o.nama_pelanggan || "").toLowerCase().includes(q) ||
+            (o.nomor_meja || "").toLowerCase().includes(q);
+          return matchStatus && matchQuery;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="bg-white p-5 rounded-2xl border border-stone-200/90 text-center text-xs text-slate-500">
+              Tidak ada pesanan yang sesuai filter saat ini.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((ord) => {
+            const waktu = new Date(ord.created_at).toLocaleTimeString("id-ID", {
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+            const items = ord.order_items || [];
+
+            const itemsListHtml = items.length
+              ? items
+                  .map(
+                    (it) => `
+                    <div class="flex items-start justify-between gap-2 py-1.5 border-b border-stone-200/70 last:border-none">
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-inkCoffee">
+                          ${it.jumlah}× ${escapeHtml(it.nama_menu_snapshot)}
+                        </p>
+                        ${renderVariantChips(it.varian)}
+                      </div>
+                      <span class="text-[10px] font-bold text-roastMain shrink-0">
+                        ${formatRupiah(it.subtotal)}
+                      </span>
+                    </div>
+                  `,
+                  )
+                  .join("")
+              : `<p class="text-[10px] text-slate-500">Tidak ada rincian item.</p>`;
+
+            return `
+              <article class="bg-white rounded-2xl p-3.5 border border-stone-200/90 shadow-sm space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-extrabold text-roastDark">
+                        ${escapeHtml(ord.nomor_pesanan)}
+                      </span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-md bg-oatBg border border-stone-200 font-bold text-slate-700">
+                        ${escapeHtml(ord.tipe_pesanan)}${
+                          ord.nomor_meja
+                            ? ` • Meja ${escapeHtml(ord.nomor_meja)}`
+                            : ""
+                        }
+                      </span>
+                    </div>
+                    <p class="text-xs font-bold text-inkCoffee mt-1">
+                      ${escapeHtml(ord.nama_pelanggan)}
+                      <span class="text-[10px] font-normal text-slate-400">• Pukul ${waktu}</span>
+                    </p>
+                  </div>
+                  ${getStatusBadgeHtml(ord.status_pesanan)}
+                </div>
+
+                <div class="bg-oatBg/90 rounded-xl p-2.5 border border-stone-200/80 space-y-0.5">
+                  ${itemsListHtml}
+                </div>
+
+                ${
+                  ord.catatan
+                    ? `<div class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[10px] text-amber-950">
+                        <strong>Catatan Pesanan:</strong> ${escapeHtml(ord.catatan)}
+                      </div>`
+                    : ""
+                }
+
+                <div class="flex items-center justify-between pt-1 border-t border-stone-100">
+                  <span class="text-[11px] font-bold text-slate-500">Total Bayar</span>
+                  <strong class="text-sm font-extrabold text-roastMain">
+                    ${formatRupiah(ord.total_harga)}
+                  </strong>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+                  <button
+                    type="button"
+                    data-id="${ord.id}"
+                    data-next="Diproses"
+                    ${ord.status_pesanan === "Diproses" ? "disabled" : ""}
+                    class="btn-status py-2 px-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white text-[10px] font-extrabold transition active:scale-95"
+                  >
+                    Proses
+                  </button>
+                  <button
+                    type="button"
+                    data-id="${ord.id}"
+                    data-next="Selesai"
+                    ${ord.status_pesanan === "Selesai" ? "disabled" : ""}
+                    class="btn-status py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-[10px] font-extrabold transition active:scale-95"
+                  >
+                    Selesai
+                  </button>
+                  <button
+                    type="button"
+                    data-id="${ord.id}"
+                    data-next="Dibatalkan"
+                    ${ord.status_pesanan === "Dibatalkan" ? "disabled" : ""}
+                    class="btn-status py-2 px-2 rounded-xl bg-rose-100 hover:bg-rose-200 disabled:opacity-40 text-rose-800 text-[10px] font-extrabold transition active:scale-95"
+                  >
+                    Batalkan
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll(".btn-status").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextStatus = btn.dataset.next;
+            if (
+              nextStatus === "Dibatalkan" &&
+              !confirm("Yakin ingin membatalkan pesanan ini?")
+            ) {
+              return;
+            }
+            updateOrderStatus(btn.dataset.id, nextStatus, btn);
+          });
+        });
+      }
+
+      async function updateOrderStatus(orderId, newStatus, btnEl) {
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "...";
+        }
+
+        const { error } = await supabaseClient
+          .from("orders")
+          .update({ status_pesanan: newStatus })
+          .eq("id", orderId);
+
+        if (error) {
+          alert("Gagal memperbarui status: " + error.message);
+        }
+
+        await fetchOrders();
+      }
+
+      function initRealtimeSubscription() {
+        if (realtimeChannel) {
+          supabaseClient.removeChannel(realtimeChannel);
+        }
+
+        realtimeChannel = supabaseClient
+          .channel("barista-live-queue")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "orders" },
+            () => {
+              fetchOrders();
+            },
+          )
+          .on(
+            "postgres_changes",
+            { event: "INSERT", schema: "public", table: "order_items" },
+            () => {
+              fetchOrders();
+            },
+          )
+          .subscribe();
+      }
+
+      document.querySelectorAll(".status-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeFilter = tab.dataset.status;
+          document.querySelectorAll(".status-tab").forEach((t) => {
+            const active = t.dataset.status === activeFilter;
+            t.className = active
+              ? "status-tab px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-roastMain text-white shrink-0"
+              : "status-tab px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-stone-100 text-slate-700 shrink-0";
+          });
+          renderOrderCards();
+        });
+      });
+
+      document
+        .getElementById("searchOrderInput")
+        ?.addEventListener("input", (e) => {
+          searchKeyword = e.target.value.trim();
+          renderOrderCards();
+        });
+
+      document
+        .getElementById("btnManualRefresh")
+        ?.addEventListener("click", () => {
+          fetchOrders();
+        });
+
+      document
+        .getElementById("btnLogout")
+        ?.addEventListener("click", async () => {
+          await supabaseClient.auth.signOut();
+          window.location.href = "../login.html";
+        });
+
+      (async () => {
+        const ok = await verifyStaffAccess();
+        if (!ok) return;
+        await fetchOrders();
+        initRealtimeSubscription();
+      })();
+    </script>
   </body>
 </html>
